@@ -1,0 +1,25 @@
+name: Check static site
+on:
+  push:
+    branches: [test/pages-runners]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-slim]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare and check static files
+        run: |
+          mkdir _site
+          cp -R index.html titelseite.css script.js bilder _site/
+          test -s _site/bilder/logo.JPG
+          grep -Fq 'Projektinformationen und Datenschutz' _site/index.html
+          grep -Fq '<!-- 1000 Fahrr?der f?r Kuba -->' _site/index.html
