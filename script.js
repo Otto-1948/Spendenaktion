@@ -1,3 +1,17 @@
+// Account for the sticky menu wrapping onto multiple rows on small screens.
+const header = document.querySelector('.mitbewegen');
+const latestUpdate = document.getElementById('aktuell-2026-12-30');
+
+if (header && latestUpdate) {
+  const updateOffset = () => {
+    latestUpdate.style.scrollMarginTop = header.offsetHeight + 'px';
+  };
+  updateOffset();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateOffset).observe(header);
+  }
+}
+
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 
