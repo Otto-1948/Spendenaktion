@@ -2201,3 +2201,33 @@ img {
   min-width: 200px;
 }
 
+
+.neptune-update {
+  contain: inline-size;
+  margin: 2rem 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,.25);
+  scroll-margin-top: 9rem;
+  overflow-wrap: anywhere;
+}
+
+.neptune-update h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+
+.neptune-update p {
+  margin: 1em 0;
+  font-size: clamp(1.125rem, 2.4vw, 1.875rem);
+  line-height: 1.55;
+}
+
+.neptune-update a { display: block; }
+
+.neptune-update img {
+  cursor: zoom-in;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 2rem;
+}
